@@ -1,58 +1,108 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+# Laboratorio 2: Implementación de Sistema CRUD con Framework Laravel
 
-## About Laravel
+## 📘 Información Académica
+- **Institución:** Universidad Tecnológica de Panamá  
+- **Facultad:** Facultad de Ingeniería de Sistemas Computacionales  
+- **Carrera:** Licenciatura en Desarrollo de Software  
+- **Asignatura:** Desarrollo de Software VII  
+- **Docente:** Ing. Irina Fong  
+- **Estudiante:** Samuel Ojo  
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 📖 Descripción del Proyecto
+Este repositorio contiene la implementación de un sistema de gestión de productos desarrollado bajo el patrón de arquitectura **Modelo-Vista-Controlador (MVC)**.  
+El proyecto demuestra la integración entre **Laravel** y **MySQL**, optimizando tiempos de desarrollo mediante generadores de código y herramientas de gestión de dependencias para el frontend.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## ⚙️ Requisitos del Sistema
+Para ejecutar correctamente este proyecto, se requiere el siguiente entorno:
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- PHP >= 8.1  
+- Composer (Gestor de dependencias de PHP)  
+- Node.js & NPM (Gestor de paquetes para frontend)  
+- Servidor Web (WAMP Server recomendado)  
+- Motor de Base de Datos MySQL  
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## 🛠️ Configuración del Entorno de Desarrollo
 
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
+### 1. Instalación de Dependencias
+Descargue el repositorio y ejecute en la raíz del proyecto:
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+npm install
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Configuración de Variables de Entorno
+Edite el archivo `.env` con las credenciales de su servidor local. Ejemplo (WAMP Server en puerto 3309):
 
-## Contributing
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3309
+DB_DATABASE=crud_rapido
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 3. Compatibilidad en Migraciones
+En `app/Providers/AppServiceProvider.php` se incluyó la siguiente definición para asegurar compatibilidad de índices:
 
-## Code of Conduct
+```php
+use Illuminate\Support\Facades\Schema;
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+public function boot(): void {
+    Schema::defaultStringLength(191);
+}
+```
 
-## Security Vulnerabilities
+---
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## 🗂️ Estructura de la Entidad Producto
+La tabla **products** contiene los siguientes atributos:
 
-## License
+- `id`: Clave primaria autoincremental  
+- `description`: String para el nombre detallado  
+- `price`: Decimal (8,2) para el valor comercial  
+- `stock`: Integer para el balance de inventario  
+- `timestamps`: Campos `created_at` y `updated_at`  
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## 🚀 Metodología de Desarrollo
+
+### Generación de Lógica de Negocio
+- Se utilizó el paquete **ibex/crud-generator** para crear la estructura base del controlador y vistas.  
+- Se realizó refactorización manual en `resources/views/product/` para mapear correctamente los atributos.
+
+### Gestión de Activos de Frontend
+- Diseño visual con **Bootstrap 5**.  
+- Compilación y enlace de estilos mediante **Vite**:
+
+```bash
+# Entorno de desarrollo
+npm run dev
+
+# Entorno de producción
+npm run build
+```
+
+---
+
+## ▶️ Ejecución de la Aplicación
+1. Configure la base de datos y ejecute las migraciones:
+```bash
+php artisan migrate
+```
+
+2. Inicie el servidor de desarrollo:
+```bash
+php artisan serve
+```
+
+3. Acceda a la interfaz de gestión de productos en:  
+[http://127.0.0.1:8000/products](http://127.0.0.1:8000/products)
